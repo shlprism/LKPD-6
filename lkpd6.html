@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas</title>
+</head>
+<body>
+   <script>
+    //1//
+// function cariJuaraKelas() {
+//     let maxTotal = 0;
+//     let juara = "Tidak ada siswa yang memenuhi syarat";
+
+//     for (let i = 1; i <= 15; i++) {
+//         let nama = prompt("Siswa ke-" + i + " - Masukkan Nama:");
+//         let kehadiran = Number(prompt("Masukkan Kehadiran (%) " + nama + ":"));
+//         let mtk = Number(prompt("Nilai MTK " + nama + ":"));
+//         let indo = Number(prompt("Nilai INDO " + nama + ":"));
+//         let ingg = Number(prompt("Nilai INGG " + nama + ":"));
+//         let dpk = Number(prompt("Nilai DPK " + nama + ":"));
+//         let agama = Number(prompt("Nilai Agama " + nama + ":"));
+
+//         let total = mtk + indo + ingg + dpk + agama;
+//         let rataRata = total / 5;
+
+//         if (total >= 475 && kehadiran === 100) {
+//             if (total > maxTotal) {
+//                 maxTotal = total;
+//                 juara = nama + " (Total: " + total + ", Rata-rata: " + rataRata + ")";
+//             }
+//         }
+//     }
+
+//     alert("Juara Kelas adalah: " + juara);
+// }
+
+// // Memanggil function
+// cariJuaraKelas();
+
+//2//
+function hitungPenghasilanBioskop() {
+    // Input harga tiket masing-masing kelas
+    let hargaVIP = Number(prompt("Masukkan Harga Tiket VIP:"));
+    let hargaEks = Number(prompt("Masukkan Harga Tiket Eksekutif:"));
+    let hargaEko = Number(prompt("Masukkan Harga Tiket Ekonomi:"));
+
+    // Input jumlah tiket terjual (maksimal 50 per kelas)
+    let tiketVIP = Number(prompt("Jumlah Tiket VIP Terjual (Maks 50):"));
+    let tiketEks = Number(prompt("Jumlah Tiket Eksekutif Terjual (Maks 50):"));
+    let tiketEko = Number(prompt("Jumlah Tiket Ekonomi Terjual (Maks 50):"));
+
+    // Validasi kapasitas maksimal 50 tiket per kelas
+    if (tiketVIP > 50 || tiketEks > 50 || tiketEko > 50 || tiketVIP < 0 || tiketEks < 0 || tiketEko < 0) {
+        alert("Error: Jumlah tiket per kelas harus antara 0 sampai 50!");
+        return;
+    }
+
+    // 1. Hitung Persentase & Keuntungan VIP
+    let persenVIP = 0;
+    if (tiketVIP >= 35) {
+        persenVIP = 0.25; // 25%
+    } else if (tiketVIP >= 20 && tiketVIP < 35) {
+        persenVIP = 0.15; // 15%
+    } else {
+        persenVIP = 0.05; // 5%
+    }
+    let untungVIP = (tiketVIP * hargaVIP) * persenVIP;
+
+    // 2. Hitung Persentase & Keuntungan Eksekutif
+    let persenEks = 0;
+    if (tiketEks >= 40) {
+        persenEks = 0.20; // 20%
+    } else if (tiketEks >= 20 && tiketEks < 40) {
+        persenEks = 0.10; // 10%
+    } else {
+        persenEks = 0.02; // 2%
+    }
+    let untungEks = (tiketEks * hargaEks) * persenEks;
+
+    // 3. Hitung Keuntungan Ekonomi (7%)
+    let untungEko = (tiketEko * hargaEko) * 0.07;
+
+    // 4. Hitung Total Keseluruhan
+    let totalTiket = tiketVIP + tiketEks + tiketEko;
+    let totalUntung = untungVIP + untungEks + untungEko;
+
+    // 5. Tampilkan Output sesuai permintaan soal
+    alert(
+        "=== LAPORAN PENJUALAN TIKET BIOSKOP ===\n\n" +
+        "1. Jumlah Tiket Terjual per Kelas:\n" +
+        "- VIP: " + tiketVIP + " tiket\n" +
+        "- Eksekutif: " + tiketEks + " tiket\n" +
+        "- Ekonomi: " + tiketEko + " tiket\n" +
+        "Total Seluruh Tiket: " + totalTiket + " tiket\n\n" +
+        "2. Keuntungan per Kelas:\n" +
+        "- VIP: Rp " + untungVIP + "\n" +
+        "- Eksekutif: Rp " + untungEks + "\n" +
+        "- Ekonomi: Rp " + untungEko + "\n\n" +
+        "3. Keuntungan Keseluruhan: Rp " + totalUntung
+    );
+}
+
+// Menjalankan fungsi
+hitungPenghasilanBioskop();
+
+//6 latihan//
+// function cekStatusPintuAir() {
+//     // Input nilai pecahan (desimal) menggunakan parseFloat
+//     let tinggiAir = parseFloat(prompt("Masukkan tinggi air (dalam meter):"));
+//     let status = "";
+
+//     // Pengecekan kondisi tinggi air
+//     if (tinggiAir <= 500.0) {
+//         status = "AMAN";
+//     } else if (tinggiAir > 500.0 && tinggiAir <= 600.0) {
+//         status = "WASPADA";
+//     } else if (tinggiAir > 600.0 && tinggiAir <= 650.0) {
+//         status = "SIAGA 2";
+//     } else if (tinggiAir > 650.0) {
+//         status = "SIAGA 1";
+//     } else {
+//         alert("Input tidak valid! Masukkan angka.");
+//         return;
+//     }
+
+//     // Tampilkan hasil
+//     alert("Tinggi Air: " + tinggiAir + " m\nStatus Pintu Air: " + status);
+// }
+
+// // Menjalankan function
+// cekStatusPintuAir();
+</script>
+</body>
+</html>
